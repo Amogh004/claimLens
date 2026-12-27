@@ -1,4 +1,4 @@
-from dataclasses import dataclass,field
+from dataclasses import dataclass, field
 from datetime import date
 
 
@@ -19,10 +19,12 @@ class Policy:
     def covers(self, day: date) -> bool:
         return self.start <= day <= self.end
 
+
 @dataclass(frozen=True)
 class DamagePhoto:
     filename: str
     checksum: str
+
 
 @dataclass
 class Claim:
@@ -31,12 +33,10 @@ class Claim:
     incident_date: date
     photos: list[DamagePhoto] = field(default_factory=list)
 
-
-    def add_photo(self, photo: DamagePhoto) ->None:
+    def add_photo(self, photo: DamagePhoto) -> None:
         if any(p.checksum == photo.checksum for p in self.photos):
             raise ValueError(f"Duplicate photo: {photo.filename}")
         self.photos.append(photo)
-
 
     def is_covered(self) -> bool:
         return self.policy.covers(self.incident_date)
